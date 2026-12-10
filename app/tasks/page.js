@@ -15,8 +15,7 @@ const emptyForm = {
 };
 
 export default function TasksPage() {
-  const { subjects } = useStudy();
-
+  const { subjects, setTasks: setSharedTasks } = useStudy();
   const [tasks, setTasks] = useState([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
@@ -47,6 +46,11 @@ export default function TasksPage() {
 
     fetchTasks();
   }, []);
+
+    useEffect(() => {
+    if (loading || (error && tasks.length === 0)) return;
+    setSharedTasks(tasks);
+  }, [tasks, loading, error, setSharedTasks]);
 
   // Handle form input changes
   const handleChange = (event) => {
